@@ -12,7 +12,7 @@ The required `quality-gate` runs with `always()` and depends on the Linux/Window
 
 From November 8, 2026 the hosted simulator device groups, owned-modal and reset-settle jobs were temporarily advisory to `quality-gate` under [issue #130](https://github.com/hemsoft-dev/yahtzee/issues/130). The observed hosted failures were reset reachability, score-press touch cancellation and launch-time intro visibility. #138 and #141 addressed those races, and the jobs became required again after three consecutive green native runs on main. The jobs were removed on November 21, 2026 with the rest of the iOS simulator qualification, so this incident no longer affects the gate.
 
-Run `node --test "scripts/workflows/*.test.mjs"` to check the Windows Expo export observer, the generated agentic workflow's action pins, the `quality-gate` aggregate and job guards in `quality.yml`, and the privacy wording in the issue templates and `SECURITY.md`.
+Run `node --test "scripts/workflows/*.test.mjs"` to check the Windows Expo export observer, the generated agentic workflow's action pins, the `quality-gate` aggregate and job guards in `quality.yml`, the Bun and Playwright cache steps in the validate matrix, and the privacy wording in the issue templates and `SECURITY.md`.
 
 Use GitHub-hosted runners for untrusted pull-request code. The persistent mini runner remains manual-only. Workflow tokens are read-only, action references are pinned, jobs have timeouts and newer updates cancel stale runs. No deployment credentials are needed.
 
